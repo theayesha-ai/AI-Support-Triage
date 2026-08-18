@@ -1,0 +1,37 @@
+Engineering Student Handbook
+ Academic Guidelines, Campus Resources & Student Success
+ 
+1. Academic Performance
+Engineering students should attend lectures, complete laboratory work, submit assignments on time, and
+prepare consistently for internal assessments and semester examinations. Students are encouraged to
+maintain a strong academic record while also developing practical technical skills.
+Key guideline: Students should review course material regularly instead of relying only on last-minute
+examination preparation.
+2. Attendance and Punctuality
+Students are expected to attend scheduled classes, laboratories, workshops, seminars, and other
+academic activities. Repeated absence may affect eligibility for internal assessments or examinations
+according to institutional rules.
+Student tip: Arrive at least 10 minutes before important laboratory sessions and examinations.
+3. Laboratory Safety
+Students must follow laboratory instructions, use equipment responsibly, and wear required protective
+equipment. Food and drinks should not be taken into laboratories. Any damaged equipment or unsafe
+condition should be reported to the faculty member or laboratory staff immediately.
+4. Library and Learning Resources
+The college library provides textbooks, reference books, journals, project resources, and study spaces.
+Students should return borrowed materials by the due date and maintain a quiet environment for other
+learners.
+5. Technical Development
+Engineering students are encouraged to build practical skills alongside their academic subjects.
+Recommended activities include programming practice, technical projects, hackathons, internships,
+technical clubs, GitHub portfolios, and industry-oriented certifications.
+6. Internships and Career Preparation
+Students should begin exploring internships and career opportunities early. A useful preparation plan
+includes creating a professional resume, maintaining a GitHub portfolio, improving communication skills,
+practicing technical interviews, and completing projects related to the student's target career.
+7. Project Work
+For engineering projects, students should clearly define the problem, identify requirements, select
+appropriate technologies, implement and test the solution, document the work, and present measurable
+results. Students should maintain version-controlled project code and keep documentation updated.
+8. Student Conduct
+Students should communicate respectfully with faculty, staff, classmates, and visitors. Academic integrity
+is expected in assignments, laboratory records, examinations, and projects. Plagiarism and unauthorized

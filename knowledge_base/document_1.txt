@@ -1,0 +1,18 @@
+use of another person's work should be avoided.
+9. Important Student Checklist
+Area
+Recommended Action
+Academics
+Attend classes and revise course material regularly
+Laboratory
+Follow safety instructions and complete records
+Projects
+Build, test, document, and maintain project code
+Career
+Prepare resume, GitHub, and interview skills
+Internships
+Track openings and apply consistently
+Professional Skills
+Improve communication and teamwork
+Note: This is a fictional demo handbook created for testing the AI Campus Problem Solver. It is not an
+official college policy document.

@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TRIAGE✦AI — AI Support Intelligence</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bg: #f5f7fa;
+            --surface: #ffffff;
+            --surface-soft: #f8fafc;
+            --text: #111827;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --dark: #111827;
+            --green: #16a34a;
+            --red: #dc2626;
+            --orange: #ea580c;
+            --blue: #2563eb;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system,
+                BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+            background: var(--bg);
+            color: var(--text);
+
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* =========================
+           NAVBAR
+        ========================== */
+
+        nav {
+            width: 100%;
+            height: 72px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 0 6%;
+
+            background: rgba(255, 255, 255, 0.92);
+            border-bottom: 1px solid var(--border);
+
+            position: relative;
+            z-index: 20;
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: 800;
+            letter-spacing: -0.04em;
+        }
+
+        .logo span {
+            color: #64748b;
+            font-weight: 500;
+        }
+
+        .status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+
+            color: #475569;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+
+            background: var(--green);
+            border-radius: 50%;
+
+            box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.1);
+        }
+
+        /* =========================
+           HERO
+        ========================== */
+
+        .hero {
+            width: 100%;
+            padding: 82px 24px 65px;
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+
+            text-align: center;
+
+            overflow: visible;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+
+            padding: 8px 14px;
+
+            border: 1px solid var(--border);
+            border-radius: 999px;
+
+            background: white;
+
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.12em;
+            color: #475569;
+
+            margin-bottom: 24px;
+        }
+
+        .eyebrow-dot {
+            width: 6px;
+            height: 6px;
+
+            border-radius: 50%;
+            background: var(--green);
+        }
+
+        .hero h1 {
+            width: 100%;
+            max-width: 1100px;
+
+            margin: 0 auto 24px;
+
+            font-size: clamp(44px, 7vw, 88px);
+            line-height: 0.98;
+
+            font-weight: 850;
+            letter-spacing: -0.055em;
+
+            color: #0f172a;
+
+            white-space: normal;
+            overflow: visible;
+        }
+
+        .hero h1 span {
+            color: #64748b;
+        }
+
+        .hero-description {
+            width: 100%;
+            max-width: 680px;
+
+            margin: 0 auto;
+
+            font-size: 18px;
+            line-height: 1.65;
+
+            color: var(--muted);
+        }
+
+        /* =========================
+           WORKSPACE
+        ========================== */
+
+        .workspace {
+            width: min(1180px, calc(100% - 40px));
+
+            margin: 0 auto 90px;
+
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+
+            gap: 20px;
+        }
+
+        .card {
+            background: var(--surface);
+
+            border: 1px solid var(--border);
+            border-radius: 20px;
+
+            padding: 26px;
+
+            box-shadow:
+                0 10px 30px rgba(15, 23, 42, 0.04);
+
+            min-width: 0;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+
+            margin-bottom: 20px;
+        }
+
+        .card-title {
+            font-size: 14px;
+            font-weight: 800;
+
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+
+        .card-label {
+            color: #94a3b8;
+            font-size: 11px;
+            font-weight: 700;
+
+            letter-spacing: 0.08em;
+        }
+
+        /* =========================
+           INPUT
+        ========================== */
+
+        textarea {
+            width: 100%;
+            min-height: 210px;
+
+            resize: vertical;
+
+            border: 1px solid var(--border);
+            border-radius: 14px;
+
+            padding: 18px;
+
+            background: var(--surface-soft);
+
+            color: var(--text);
+
+            font-family: inherit;
+            font-size: 15px;
+            line-height: 1.6;
+
+            outline: none;
+
+            transition: 0.2s ease;
+        }
+
+        textarea:focus {
+            border-color: #94a3b8;
+
+            background: white;
+
+            box-shadow:
+                0 0 0 4px rgba(100, 116, 139, 0.08);
+        }
+
+        textarea::placeholder {
+            color: #94a3b8;
+        }
+
+        .analyze-btn {
+            width: 100%;
+
+            margin-top: 14px;
+
+            padding: 15px 20px;
+
+            border: none;
+            border-radius: 12px;
+
+            background: var(--dark);
+            color: white;
+
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 800;
+
+            cursor: pointer;
+
+            transition:
+                transform 0.2s ease,
+                opacity 0.2s ease;
+        }
+
+        .analyze-btn:hover {
+            transform: translateY(-2px);
+            opacity: 0.92;
+        }
+
+        .analyze-btn:active {
+            transform: translateY(0);
+        }
+
+        /* =========================
+           EXAMPLE
+        ========================== */
+
+        .example {
+            margin-top: 15px;
+
+            padding: 13px 15px;
+
+            border-radius: 12px;
+
+            background: #f1f5f9;
+
+            font-size: 12px;
+            line-height: 1.5;
+
+            color: #64748b;
+
+            cursor: pointer;
+
+            transition: 0.2s ease;
+        }
+
+        .example:hover {
+            background: #e8edf3;
+        }
+
+        .example strong {
+            color: #334155;
+        }
+
+        /* =========================
+           RESULTS
+        ========================== */
+
+        .result {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .result-box {
+            padding: 17px;
+
+            border: 1px solid var(--border);
+            border-radius: 14px;
+
+            background: var(--surface-soft);
+        }
+
+        .result-label {
+            font-size: 10px;
+            font-weight: 800;
+
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+
+            color: #94a3b8;
+
+            margin-bottom: 7px;
+        }
+
+        .result-value {
+            font-size: 17px;
+            font-weight: 800;
+
+            color: #0f172a;
+        }
+
+        .result-description {
+            margin-top: 5px;
+
+            font-size: 12px;
+            line-height: 1.5;
+
+            color: #64748b;
+        }
+
+        /* =========================
+           BADGES
+        ========================== */
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+
+            padding: 6px 10px;
+
+            border-radius: 999px;
+
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .badge-critical {
+            color: #991b1b;
+            background: #fee2e2;
+        }
+
+        .badge-high {
+            color: #9a3412;
+            background: #ffedd5;
+        }
+
+        .badge-medium {
+            color: #854d0e;
+            background: #fef9c3;
+        }
+
+        .badge-low {
+            color: #166534;
+            background: #dcfce7;
+        }
+
+        /* =========================
+           ACTION BOX
+        ========================== */
+
+        .next-action {
+            margin-top: 3px;
+
+            padding: 18px;
+
+            border-radius: 14px;
+
+            background: #0f172a;
+            color: white;
+        }
+
+        .next-action .result-label {
+            color: #94a3b8;
+        }
+
+        .next-action p {
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* =========================
+           LOADING
+        ========================== */
+
+        .loading {
+            display: none;
+
+            align-items: center;
+            gap: 10px;
+
+            color: #64748b;
+
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .loading.active {
+            display: flex;
+        }
+
+        .spinner {
+            width: 15px;
+            height: 15px;
+
+            border: 2px solid #cbd5e1;
+            border-top-color: #0f172a;
+
+            border-radius: 50%;
+
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* =========================
+           FOOTER
+        ========================== */
+
+        footer {
+            padding: 30px 20px 45px;
+
+            text-align: center;
+
+            color: #94a3b8;
+
+            font-size: 12px;
+        }
+
+        footer strong {
+            color: #64748b;
+        }
+
+        /* =========================
+           TABLET
+        ========================== */
+
+        @media (max-width: 850px) {
+
+            .workspace {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                padding-top: 65px;
+            }
+
+            .hero h1 {
+                font-size: clamp(42px, 9vw, 68px);
+            }
+        }
+
+        /* =========================
+           MOBILE
+        ========================== */
+
+        @media (max-width: 600px) {
+
+            nav {
+                height: 64px;
+                padding: 0 20px;
+            }
+
+            .logo {
+                font-size: 17px;
+            }
+
+            .status {
+                font-size: 9px;
+            }
+
+            .hero {
+                padding: 48px 18px 45px;
+            }
+
+            .eyebrow {
+                font-size: 9px;
+                margin-bottom: 20px;
+            }
+
+            .hero h1 {
+                font-size: 44px;
+                line-height: 1.01;
+                letter-spacing: -0.045em;
+            }
+
+            .hero-description {
+                font-size: 15px;
+            }
+
+            .workspace {
+                width: calc(100% - 24px);
+                margin-bottom: 60px;
+            }
+
+            .card {
+                padding: 19px;
+                border-radius: 16px;
+            }
+
+            textarea {
+                min-height: 180px;
+            }
+        }
+
+        /* =========================
+           SMALL PHONE
+        ========================== */
+
+        @media (max-width: 400px) {
+
+            .hero h1 {
+                font-size: 39px;
+            }
+
+            .hero-description {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- =========================
+         NAVIGATION
+    ========================== -->
+
+    <nav>
+        <div class="logo">
+            TRIAGE<span>✦AI</span>
+        </div>
+
+        <div class="status">
+            <span class="status-dot"></span>
+            AI ENGINE LIVE
+        </div>
+    </nav>
+
+
+    <!-- =========================
+         HERO
+    ========================== -->
+
+    <section class="hero">
+
+        <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            AI SUPPORT INTELLIGENCE
+        </div>
+
+        <h1>
+            Turn customer chaos<br>
+            <span>into clear action.</span>
+        </h1>
+
+        <p class="hero-description">
+            Understand the issue. Detect urgency. Route it.
+            Generate the next move.
+        </p>
+
+    </section>
+
+
+    <!-- =========================
+         WORKSPACE
+    ========================== -->
+
+    <main class="workspace">
+
+        <!-- CUSTOMER MESSAGE -->
+
+        <section class="card">
+
+            <div class="card-header">
+
+                <div>
+                    <div class="card-title">
+                        Customer Message
+                    </div>
+
+                    <div class="card-label">
+                        INPUT
+                    </div>
+                </div>
+
+            </div>
+
+            <textarea
+                id="message"
+                placeholder="Example: Someone hacked my account and I can see transactions I didn't make..."
+            ></textarea>
+
+            <button
+                class="analyze-btn"
+                onclick="analyzeMessage()"
+            >
+                Analyze Support Issue →
+            </button>
+
+            <div
+                class="example"
+                onclick="loadExample()"
+            >
+                <strong>Try an example:</strong>
+                Someone hacked my account and I can see transactions I didn't make.
+            </div>
+
+        </section>
+
+
+        <!-- AI ANALYSIS -->
+
+        <section class="card">
+
+            <div class="card-header">
+
+                <div>
+                    <div class="card-title">
+                        AI Analysis
+                    </div>
+
+                    <div class="card-label">
+                        DECISION ENGINE
+                    </div>
+                </div>
+
+                <div
+                    class="loading"
+                    id="loading"
+                >
+                    <span class="spinner"></span>
+                    Analyzing
+                </div>
+
+            </div>
+
+
+            <div class="result">
+
+                <!-- INTENT -->
+
+                <div class="result-box">
+
+                    <div class="result-label">
+                        Issue Type
+                    </div>
+
+                    <div
+                        class="result-value"
+                        id="issue"
+                    >
+                        —
+                    </div>
+
+                    <div
+                        class="result-description"
+                        id="issueDescription"
+                    >
+                        Waiting for customer message.
+                    </div>
+
+                </div>
+
+
+                <!-- URGENCY -->
+
+                <div class="result-box">
+
+                    <div class="result-label">
+                        Urgency
+                    </div>
+
+                    <div id="urgency">
+                        <span class="badge badge-low">
+                            NOT ANALYZED
+                        </span>
+                    </div>
+
+                </div>
+
+
+                <!-- ROUTING -->
+
+                <div class="result-box">
+
+                    <div class="result-label">
+                        Route To
+                    </div>
+
+                    <div
+                        class="result-value"
+                        id="route"
+                    >
+                        —
+                    </div>
+
+                    <div
+                        class="result-description"
+                        id="routeDescription"
+                    >
+                        The appropriate support team will be selected.
+                    </div>
+
+                </div>
+
+
+                <!-- NEXT ACTION -->
+
+                <div class="next-action">
+
+                    <div class="result-label">
+                        Recommended Next Move
+                    </div>
+
+                    <p id="action">
+                        Submit a customer message to generate
+                        an AI-powered support action.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =========================
+         FOOTER
+    ========================== -->
+
+    <footer>
+        <strong>TRIAGE✦AI</strong>
+        · Built for intelligent support operations
+    </footer>
+
+
+    <!-- =========================
+         JAVASCRIPT
+    ========================== -->
+
+    <script>
+
+        const messageInput =
+            document.getElementById("message");
+
+        const loading =
+            document.getElementById("loading");
+
+
+        function loadExample() {
+
+            messageInput.value =
+                "Someone hacked my account and I can see transactions I didn't make.";
+
+            analyzeMessage();
+        }
+
+
+        function analyzeMessage() {
+
+            const message =
+                messageInput.value.trim().toLowerCase();
+
+            if (!message) {
+
+                alert(
+                    "Please enter a customer message first."
+                );
+
+                return;
+            }
+
+
+            loading.classList.add("active");
+
+
+            setTimeout(() => {
+
+                const result =
+                    classifyMessage(message);
+
+                updateResults(result);
+
+                loading.classList.remove("active");
+
+            }, 700);
+        }
+
+
+        function classifyMessage(message) {
+
+            /* =========================
+               FRAUD / ACCOUNT HACK
+            ========================== */
+
+            if (
+                message.includes("hacked") ||
+                message.includes("hack") ||
+                message.includes("unauthorized") ||
+                message.includes("transaction") ||
+                message.includes("fraud") ||
+                message.includes("stolen")
+            ) {
+
+                return {
+
+                    issue: "Account Security / Fraud",
+
+                    issueDescription:
+                        "Potential unauthorized account access or financial activity detected.",
+
+                    urgency: "CRITICAL",
+
+                    urgencyClass:
+                        "badge-critical",
+
+                    route:
+                        "Security & Fraud Team",
+
+                    routeDescription:
+                        "Escalate immediately for account protection and transaction review.",
+
+                    action:
+                        "Lock or secure the affected account, verify the customer's identity, review unauthorized transactions, and escalate to the fraud team immediately."
+                };
+            }
+
+
+            /* =========================
+               PAYMENT
+            ========================== */
+
+            if (
+                message.includes("payment") ||
+                message.includes("charged") ||
+                message.includes("refund") ||
+                message.includes("billing") ||
+                message.includes("money")
+            ) {
+
+                return {
+
+                    issue: "Payment / Billing",
+
+                    issueDescription:
+                        "Customer appears to have a payment or billing-related issue.",
+
+                    urgency: "HIGH",
+
+                    urgencyClass:
+                        "badge-high",
+
+                    route:
+                        "Billing Support",
+
+                    routeDescription:
+                        "Route to the team responsible for payments and billing.",
+
+                    action:
+                        "Verify the transaction, review the customer's billing history, and provide the appropriate refund or payment resolution."
+                };
+            }
+
+
+            /* =========================
+               LOGIN
+            ========================== */
+
+            if (
+                message.includes("login") ||
+                message.includes("log in") ||
+                message.includes("password") ||
+                message.includes("can't access") ||
+                message.includes("cannot access")
+            ) {
+
+                return {
+
+                    issue: "Account Access",
+
+                    issueDescription:
+                        "Customer is experiencing difficulty accessing their account.",
+
+                    urgency: "HIGH",
+
+                    urgencyClass:
+                        "badge-high",
+
+                    route:
+                        "Account Support",
+
+                    routeDescription:
+                        "Route to account recovery and authentication support.",
+
+                    action:
+                        "Verify the customer's identity and guide them through the appropriate account recovery or password-reset process."
+                };
+            }
+
+
+            /* =========================
+               TECHNICAL ISSUE
+            ========================== */
+
+            if (
+                message.includes("error") ||
+                message.includes("bug") ||
+                message.includes("not working") ||
+                message.includes("crash") ||
+                message.includes("broken")
+            ) {
+
+                return {
+
+                    issue: "Technical Issue",
+
+                    issueDescription:
+                        "Customer is reporting a technical problem with the product or service.",
+
+                    urgency: "MEDIUM",
+
+                    urgencyClass:
+                        "badge-medium",
+
+                    route:
+                        "Technical Support",
+
+                    routeDescription:
+                        "Route to the technical support team for troubleshooting.",
+
+                    action:
+                        "Collect the relevant error details, reproduce the issue if possible, and provide troubleshooting steps or escalate to engineering."
+                };
+            }
+
+
+            /* =========================
+               GENERAL
+            ========================== */
+
+            return {
+
+                issue: "General Support",
+
+                issueDescription:
+                    "The message does not indicate a high-risk or specialized support issue.",
+
+                urgency: "LOW",
+
+                urgencyClass:
+                    "badge-low",
+
+                route:
+                    "General Support",
+
+                routeDescription:
+                    "Route to the general customer support queue.",
+
+                action:
+                    "Understand the customer's request, provide the relevant information, and escalate if additional expertise is required."
+            };
+
+        }
+
+
+        function updateResults(result) {
+
+            document.getElementById("issue")
+                .textContent = result.issue;
+
+
+            document.getElementById("issueDescription")
+                .textContent = result.issueDescription;
+
+
+            document.getElementById("urgency")
+                .innerHTML =
+                `<span class="badge ${result.urgencyClass}">
+                    ${result.urgency}
+                </span>`;
+
+
+            document.getElementById("route")
+                .textContent = result.route;
+
+
+            document.getElementById("routeDescription")
+                .textContent =
+                result.routeDescription;
+
+
+            document.getElementById("action")
+                .textContent = result.action;
+        }
+
+
+        /* ENTER KEY */
+
+        messageInput.addEventListener(
+            "keydown",
+            function(event) {
+
+                if (
+                    event.key === "Enter" &&
+                    event.ctrlKey
+                ) {
+
+                    analyzeMessage();
+                }
+
+            }
+        );
+
+    </script>
+
+</body>
+</html>
